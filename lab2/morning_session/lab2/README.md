@@ -78,15 +78,15 @@ not just their indices. The array state is the state after that comparison.
 
 | Pass | `j` | Values compared | Swap or keep? | Array afterward |
 |---|---|---|---|---|
-| 2 | 0 | TODO | TODO | TODO |
-| 2 | 1 | TODO | TODO | TODO |
-| 2 | 2 | TODO | TODO | TODO |
-| 2 | 3 | TODO | TODO | TODO |
-| 3 | 0 | TODO | TODO | TODO |
-| 3 | 1 | TODO | TODO | TODO |
-| 3 | 2 | TODO | TODO | TODO |
-| 4 | 0 | TODO | TODO | TODO |
-| 4 | 1 | TODO | TODO | TODO |
+| 2 | 0 | `2 vs 5` | Keep | `[2, 5, 1, 5, 6, 9]` |
+| 2 | 1 | `5 vs 1` | Swap | `[2, 1, 5, 5, 6, 9]` |
+| 2 | 2 | `5 vs 5` | Keep | `[2, 1, 5, 5, 6, 9]` |
+| 2 | 3 | `5 vs 6` | Keep | `[2, 1, 5, 5, 6, 9]` |
+| 3 | 0 | `2 vs 1` | Swap | `[1, 2, 5, 5, 6, 9]` |
+| 3 | 1 | `2 vs 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 3 | 2 | `5 vs 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 4 | 0 | `1 vs 2` | Keep | `[1, 2, 5, 5, 6, 9]` |
+| 4 | 1 | `2 vs 5` | Keep | `[1, 2, 5, 5, 6, 9]` |
 
 Record the sorted suffix guaranteed after each pass, the total comparisons,
 and the total swaps. Why does the algorithm stop after Pass 4 even though the
@@ -117,9 +117,9 @@ stops at the index check, so no further element comparison occurs.
 | `i` | Key | Element comparisons in order | Elements shifted | Insertion index | Array after insertion |
 |---|---|---|---|---|---|
 | 1 | 3 | `7 > 3` (true) | 7 | 0 | `[3, 7, 5, 8, 2]` |
-| 2 | 5 | TODO | TODO | TODO | TODO |
-| 3 | 8 | TODO | TODO | TODO | TODO |
-| 4 | 2 | TODO | TODO | TODO | TODO |
+| 2 | 5 | `7 > 5` (true); `3 > 5` (false) | 7 | 1 | `[3, 5, 7, 8, 2]` |
+| 3 | 8 | `7 > 8` (false) | none | 3 | `[3, 5, 7, 8, 2]` |
+| 4 | 2 | `8 > 2` (true); `7 > 2` (true); `5 > 2` (true); `3 > 2` (true); `j = -1` (stop, no comparison) | 8, 7, 5, 3 | 0 | `[2, 3, 5, 7, 8]` |
 
 Record the total comparisons and total shifts.
 
@@ -181,12 +181,12 @@ A swap with the same index is allowed and leaves the array unchanged.
 |---|---|---|---|---|---|
 | Initial | N/A | N/A | None | -1 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
 | 0 | 2 | Yes | 0 and 0 | 0 | `[2, 8, 7, 1, 3, 5, 6, 4]` |
-| 1 | TODO | TODO | TODO | TODO | TODO |
-| 2 | TODO | TODO | TODO | TODO | TODO |
-| 3 | TODO | TODO | TODO | TODO | TODO |
-| 4 | TODO | TODO | TODO | TODO | TODO |
-| 5 | TODO | TODO | TODO | TODO | TODO |
-| 6 | TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO | `[2, 8, 7, 1, 3, 5, 6, 4]` |
+| 2 | TODO | TODO | TODO | TODO | `[2, 8, 7, 1, 3, 5, 6, 4]` |
+| 3 | TODO | TODO | TODO | TODO | `[2, 1, 7, 8, 3, 5, 6, 4]` |
+| 4 | TODO | TODO | TODO | TODO | `[2, 1, 3, 8, 7, 5, 6, 4]` |
+| 5 | TODO | TODO | TODO | TODO | `[2, 1, 3, 8, 7, 5, 6, 4]` |
+| 6 | TODO | TODO | TODO | TODO | `[2, 1, 3, 4, 7, 5, 6, 8]` |
 | Final pivot swap | N/A | N/A | TODO | N/A | TODO |
 
 Record the returned pivot index and the left and right subarrays.
@@ -209,10 +209,16 @@ python3 quicksort_practice.py
 **TODO 2.3A:** Why is the pivot excluded from the scanning loop? Why do we need
 the final swap?
 
+The pivot is excluded from the scanning loop as the pivot is the basis for comparison. If the loop were to compare the pivot to the pivot, then it'd
+always return true, which would yield an error. The final swap is needed to move the pivot into the correct spot.
+
 **TODO 2.3B:** For `[5, 5, 5, 5, 5]`, find the final `i`, returned pivot index,
 and sizes of the two recursive subproblems. Explain why repeating this split
 leads to O(n²) Quicksort time. What split occurs on ascending, distinct values
 when the last element is always chosen as pivot?
+
+i is returned as 4. The size of the recursive subproblems is size 4 and size 0. Since every value is equal to the pivot, every swap gets pushed towards
+one side. This is O(n^2) time as each split only shrinks the subproblem by a size of one each time. Due to this, its run time is O(n^2). On ascending values, the same split occurs, as every value is less than or equal to the chosen pivot.
 
 ## Part 3: Merge Sort
 

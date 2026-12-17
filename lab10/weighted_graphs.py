@@ -28,8 +28,17 @@ def prim(graph, start=0):
     queue = MinPriorityQueue(key)
     total = 0
 
-    # TODO 1.2: grow the tree and update the keys of queued neighbors
-    raise NotImplementedError("Complete prim")
+    while queue:
+        u = queue.pop_min()
+        if key[u] == inf:
+            return None
+        total += key[u]
+
+        for v, weight in graph[u]:
+            if v in queue and weight < key[v]:
+                key[v] = weight
+                parent[v] = u
+                queue.decrease_key(v, weight)
 
     return parent, total
 
@@ -45,8 +54,17 @@ def dijkstra(graph, source):
     distance[source] = 0
     queue = MinPriorityQueue(distance)
 
-    # TODO 2.2: finalize the closest vertex and relax its outgoing edges
-    raise NotImplementedError("Complete dijkstra")
+    while queue:
+        u = queue.pop_min()
+        if distance[u] == inf:
+            break
+
+        for v, weight in graph[u]:
+            new_distance = distance[u] + weight
+            if new_distance < distance[v]:
+                distance[v] = new_distance
+                parent[v] = u
+                queue.decrease_key(v, new_distance)
 
     return distance, parent
 
